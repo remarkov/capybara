@@ -18,20 +18,11 @@ workflows:
       - flutter build ios --release --build-name=1.0.$BUILD_NUMBER --build-number=$BUILD_NUMBER --no-codesign
     artifacts:
       - /Users/builder/clone/build/ios/iphoneos/Runner.app
-  empty-macos:
-    name: Empty macOS
-    environment:
-      node: 18
+  empty-macos-versions:
+    name: Empty macOS version check
     scripts:
       - node --version
-      - echo "test" > result.yaml
-    artifacts:
-      - result.yaml
-    publishing:
-      email:
-        recipients:
-          - remarkov+ext1@gmail.com
-          - vladimir@nevercode.io
+      - python --version
   empty-20.04:
     name: Empty 20.04
     instance_type: linux_x2
@@ -45,6 +36,8 @@ workflows:
     environment:
       ubuntu: 24.04
     scripts:
+      - python --version
+      - node --version
       - lsb_release -d > result.yaml
     artifacts:
       - result.yaml
