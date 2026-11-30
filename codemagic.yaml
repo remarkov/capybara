@@ -21,8 +21,9 @@ workflows:
   empty-macos:
     name: Empty macOS
     environment:
-      xcode: 26.6
+      node: 18
     scripts:
+      - node --version
       - echo "test" > result.yaml
     artifacts:
       - result.yaml
